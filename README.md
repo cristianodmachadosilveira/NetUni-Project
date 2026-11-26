@@ -15,7 +15,7 @@ combinados no chat e só ficam registrados. O pagamento acontece fora do NetUni.
 - `mobile/`: app em Flutter (ainda em teste, ver `mobile/README.md`)
 - `web/`: versão web (uma página só, `web/index.html`) com apresentação da ideia e acesso à mesma API. O app mobile continua sendo o app principal
 - `docs/`: rotas da API, rastreabilidade do RF09, onde ficam if/else e for no código, e os testes
-- `prototipo-desktop:/`: primeiro protótipo visual feito em Java Swing (fica no final deste arquivo)
+- `prototipo-desktop/`: app desktop em Java Swing com a mesma cara e as mesmas funções da versão web no celular (fica no final deste arquivo)
 
 ## Requisitos funcionais
 
@@ -103,61 +103,40 @@ New, Blueprint, escolher este repositório. No plano gratuito a API dorme depois
 
 ---
 
-# Protótipo desktop (Java Swing)
+# App desktop (Java Swing)
 
+O `prototipo-desktop/NetUniApp.java` é a versão desktop do NetUni. Ele reproduz a **versão web no celular**
+(`web/index.html`): mesmo tema "planeta Netuno", mesma barra de navegação embaixo (Anúncios, Comunidades,
+Chat, Perfil) e as mesmas telas. Não usa dados falsos: conversa com a **mesma API REST** da web e do app Flutter.
 
-O **NetUni** é um protótipo de aplicativo mobile desenvolvido inteiramente em **Java Swing**. O objetivo da aplicação é conectar alunos universitários (como a comunidade da UNA, simulada no código), facilitando a oferta, solicitação e negociação de serviços acadêmicos e gerais (ex: formatação ABNT, aulas particulares, design).
+## Como rodar
 
-Este projeto simula o fluxo de telas de um smartphone (resolução 360x640) utilizando `CardLayout` para a navegação fluida entre os componentes.
+Precisa do JDK 21 ou mais novo e nenhuma biblioteca extra (um arquivo só):
 
----
+```bash
+cd prototipo-desktop
+java NetUniApp.java                                # usa a API publicada (https://netuni-api.onrender.com)
+java NetUniApp.java --api=http://localhost:8080    # usa o backend local
+```
 
-## 🚀 Funcionalidades e Requisitos (RFs)
+Para testar, entre com `ana@una.br` / `123456` (ou clique em "usar ana@una.br / 123456" na tela de login).
+O servidor gratuito do Render pode levar até 1 minuto para acordar; o app avisa enquanto isso.
+O endereço da API também pode ser trocado na tela de login ("trocar"). A API e o login ficam salvos
+(java.util.prefs), como o `localStorage` da web.
 
-O protótipo mapeia visualmente os seguintes Requisitos Funcionais (RF):
+## Telas e requisitos
 
-*   **RF01 - Criação de Conta:** Botão de cadastro na tela inicial.
-*   **RF02 - Autenticação:** Login simulado com e-mail institucional e senha.
-*   **RF03 - Perfil de Usuário:** Visualização dos dados do aluno (curso, semestre, habilidades).
-*   **RF04 - Publicação de Serviço:** Botão flutuante (FAB - `+`) na Home para criar novos anúncios.
-*   **RF05 / RF07 - Feed de Anúncios:** Lista interativa de serviços e pedidos na tela Home.
-*   **RF06 - Busca:** Barra de pesquisa no cabeçalho para filtrar serviços.
-*   **RF08 - Chat de Negociação:** Tela dedicada para troca de mensagens entre contratante e prestador.
-*   **RF09 - Contratação:** Botão de "Contratar" dentro do Chat para oficializar o acordo.
-*   **RF10 - Confirmação:** Alerta de sucesso ao solicitar/contratar um serviço.
-*   **RF11 - Avaliação:** Simulação de pop-up para deixar avaliação após a conclusão do serviço.
-*   **RF12 - Portfólio/Histórico:** Exibição do histórico de avaliações (estrelas) na tela de Perfil.
+| Tela | O que faz | RF |
+|---|---|---|
+| Início, Entrar, Criar conta | Landing com o planeta animado, login e cadastro | RF01, RF02 |
+| Anúncios | Abas Todos/Pedidos/Ofertas, busca, detalhe, solicitar, encerrar e publicar (valor, a combinar ou troca) | RF04, RF05, RF06, RF07 |
+| Comunidades | Lista, busca, criação (ícone e cor) e anúncios de cada comunidade | RF13 |
+| Chat | Conversas com prévia da última mensagem; mensagens atualizadas a cada 4 segundos | RF08 |
+| Contratações | Aceitar, registrar valor/pagamento, iniciar, concluir, cancelar e avaliar (1 a 5) | RF09, RF10, RF11 |
+| Perfil | Dados do aluno, números, anúncios, portfólio e avaliações; perfil de outros alunos | RF03, RF11, RF12 |
 
----
+## Tecnologias
 
-## 🎨 Estrutura de Telas
-
-O app é dividido em 4 telas principais (`Cards`):
-
-1.  **LOGIN (`createLoginScreen`):** Tela inicial de acesso com inputs de texto e botões para entrar ou registrar. Possui ajustes específicos para renderização correta de cores no macOS.
-2.  **HOME (`createHomeScreen`):** O "coração" do app. Possui:
-    *   **Top Bar:** Botão de sair, barra de busca e atalho para o perfil.
-    *   **Tabs:** Abas de "PEDIDOS" (Verde) e "OFERTAS" (Azul). Clicar nas abas altera o tema dinamicamente.
-    *   **Feed:** Lista rolável de serviços. Clicar em um item redireciona para o Chat.
-    *   **Bottom Nav:** Menu de navegação inferior (simulado).
-    *   **FAB:** Botão de adição sobreposto às camadas (`JLayeredPane`).
-3.  **CHAT (`createChatScreen`):** Interface de mensagens de texto com cabeçalho de negociação e botão de ação primária ("Contratar").
-4.  **PROFILE (`createProfileScreen`):** Resumo acadêmico do aluno, lista de habilidades e histórico do portfólio (comentários e notas).
-
----
-
-## 🛠️ Tecnologias Utilizadas
-
-*   **Linguagem:** Java 8+
-*   **Interface Gráfica:** Java AWT e Swing (`JFrame`, `JPanel`, `CardLayout`, `JLayeredPane`, etc.)
-*   **Padrão de Projeto UI:** Utilização de cores institucionais customizadas (`Color RGB`) e `EmptyBorder` para espaçamentos/margins modernos.
-
----.
-
-### Pré-requisitos
-*   [Java Development Kit (JDK)](https://www.oracle.com/java/technologies/downloads/) instalado na máquina.
-
-
-
-## 📌 Status do Projeto
-*Protótipo visual (Mockup interativo).* Dados como nomes de usuários, mensagens no chat e itens do feed estão mockados no código para fins de demonstração da jornada do usuário.
+* Java 21+ com Swing/Java2D: componentes desenhados à mão (cartões, botões em pílula, ícones da web em vetor).
+* `java.net.http.HttpClient` para a API e um leitor de JSON próprio, sem dependências.
+* O logo é lido de `web/logo.png`; se não achar o arquivo, o app desenha um planeta no lugar.
